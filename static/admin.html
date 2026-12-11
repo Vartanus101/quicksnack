@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickSnack Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat { background: var(--surface); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .stat small { color: var(--muted); font-weight: 600; }
+    .stat b { display: block; font-size: 1.6rem; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .92rem; }
+    th { background: #fff3ea; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    td select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
+    .items-cell { color: var(--muted); font-size: .85rem; max-width: 260px; }
+    .table-wrap { overflow-x: auto; }
+    .small-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+    .small-btn.danger { color: var(--danger); }
+    .login { max-width: 380px; margin: 80px auto; }
+    .toggle { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; }
+    dialog { border: 0; border-radius: var(--radius); padding: 24px; width: min(460px, 92vw); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(20,10,5,.4); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/admin" class="logo">🛠️ Quick<span>Snack</span>&nbsp;<small style="color:var(--muted);font-weight:600">Admin</small></a>
+      <nav class="nav"><a href="/" target="_blank">View store ↗</a></nav>
+      <button class="btn ghost hidden" id="logoutBtn" style="padding:8px 14px">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginView" class="panel login hidden">
+      <h2>Admin login</h2>
+      <form id="loginForm">
+        <div class="field"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"></div>
+        <p class="msg err hidden" id="loginMsg"></p>
+        <button class="btn block">Log in</button>
+      </form>
+    </section>
+
+    <section id="dashView" class="hidden">
+      <div class="stats" id="stats"></div>
+      <div class="tabs">
+        <button class="chip active" data-tab="orders">Orders</button>
+        <button class="chip" data-tab="products">Products</button>
+      </div>
+
+      <div id="ordersTab">
+        <div class="toolbar" style="margin-top:0">
+          <select id="statusFilter" class="search" style="flex:0 0 220px">
+            <option value="">All statuses</option>
+            <option value="placed">Placed</option>
+            <option value="preparing">Preparing</option>
+            <option value="out_for_delivery">Out for delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <small style="color:var(--muted)">Refreshes every 5s · changing a status manually stops the automatic timeline for that order</small>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table></div>
+      </div>
+
+      <div id="productsTab" class="hidden">
+        <div class="toolbar" style="margin-top:0"><button class="btn" id="newProduct">+ New product</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>In stock</th><th>Popular</th><th></th></tr></thead>
+          <tbody id="productsBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="productDialog">
+    <form id="productForm" method="dialog">
+      <h2 id="productDialogTitle" style="margin-top:0">Product</h2>
+      <div class="row">
+        <div class="field"><label>Name</label><input name="name" required minlength="2" maxlength="80"></div>
+        <div class="field"><label>Emoji</label><input name="emoji" required maxlength="8"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea name="description" rows="2" maxlength="300"></textarea></div>
+      <div class="row">
+        <div class="field"><label>Category</label><input name="category" required list="categoryList" maxlength="40"></div>
+        <div class="field"><label>Price ($)</label><input name="price" type="number" step="0.01" min="0.01" max="1000" required></div>
+      </div>
+      <datalist id="categoryList"></datalist>
+      <p class="msg err hidden" id="productMsg"></p>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn ghost" id="cancelDialog">Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>

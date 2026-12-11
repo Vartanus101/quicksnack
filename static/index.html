@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickSnack — snacks at your door, fast</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍿</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#/" class="logo">🍿 Quick<span>Snack</span></a>
+      <nav class="nav">
+        <a href="#/" data-route="menu">Menu</a>
+        <a href="#/orders" data-route="orders">My orders</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+  <footer>QuickSnack demo · Delivery in about 3 minutes (simulated)</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
